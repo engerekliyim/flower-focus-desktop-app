@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'">
+  <title>Masaüstü Bitki</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div class="wrap" id="wrap">
+    <div class="panel" id="panel">
+      <div class="frame">
+        <div class="rim">
+          <main class="body" id="body" data-view="main">
+            <!-- Başlık: bitkinin portresi, türü, aşaması -->
+            <header class="head">
+              <div class="portrait"><canvas id="portrait" width="48" height="48"></canvas></div>
+              <div class="titles">
+                <div class="kicker"><span id="species">PEMBE ÇİÇEK</span><span class="tag" id="wilted" hidden>SOLGUN</span></div>
+                <div class="stage" id="stage-name">Tohum</div>
+                <div class="pips" id="pips"></div>
+              </div>
+            </header>
+
+            <!-- Can, odak ve sıradaki aşama -->
+            <section class="screen" id="screen">
+              <div class="stat">
+                <span class="label">CAN</span>
+                <canvas id="hearts" width="162" height="16"></canvas>
+                <span class="num" id="health">100</span>
+              </div>
+              <div class="stat">
+                <span class="label">ODAK</span>
+                <div class="seg" id="seg"></div>
+                <span class="num" id="focus">0 dk</span>
+              </div>
+              <div class="next"><i class="ico" data-icon="up"></i><span id="next">Filize 30 dk</span></div>
+            </section>
+            <div class="status" id="status"><i class="dot" id="mode-dot"></i><span id="mode">Sayılmıyor</span></div>
+
+            <!-- Ana sayfa -->
+            <div class="view buttons" data-view="main">
+              <button class="primary" data-action="water"><i class="ico" data-icon="drop"></i><span class="txt"><span class="value">Sula</span><span class="caption" data-field="water">+10 can</span></span></button>
+              <button data-action="pause"><i class="ico" data-icon="pause" data-field-icon="pause"></i><span class="txt"><span class="value" data-field="pause">Duraklat</span><span class="caption" data-field="pause-cap">Sayaç açık</span></span></button>
+              <button data-view-open="story"><i class="ico" data-icon="book"></i><span class="txt"><span class="value">Hikâye</span><span class="caption" data-field="day">1. gün</span></span></button>
+              <button data-view-open="garden"><i class="ico" data-icon="pot"></i><span class="txt"><span class="value">Yeni saksı</span><span class="caption">Tür seç</span></span></button>
+              <button data-view-open="settings"><i class="ico" data-icon="gear"></i><span class="txt"><span class="value">Ayarlar</span><span class="caption">Liste, ses</span></span></button>
+              <button data-view-open="dev"><i class="ico" data-icon="wrench"></i><span class="txt"><span class="value">Geliştirici</span><span class="caption" data-field="dev">Kapalı</span></span></button>
+            </div>
+
+            <!-- Hikâye -->
+            <div class="view" data-view="story" hidden>
+              <div class="subhead"><button class="back" data-view-open="main"><i class="ico" data-icon="back"></i></button><span>Hikâye</span></div>
+              <div class="hero">
+                <span class="big" id="story-day">1. GÜN</span>
+                <span class="sub" id="story-sub">Pembe çiçek</span>
+              </div>
+              <div class="tiles">
+                <div class="tile"><i class="ico" data-icon="leaf"></i><span class="tv" id="story-focus">0 dk</span><span class="tl">odak</span></div>
+                <div class="tile"><i class="ico" data-icon="phone"></i><span class="tv" id="story-distract">0 dk</span><span class="tl">dikkat</span></div>
+                <div class="tile"><i class="ico" data-icon="broken"></i><span class="tv" id="story-wilts">0</span><span class="tl">kez soldu</span></div>
+                <div class="tile"><i class="ico" data-icon="drop"></i><span class="tv" id="story-waters">0</span><span class="tl">kez sulandı</span></div>
+              </div>
+              <ol class="timeline" id="timeline"></ol>
+              <div class="garden">
+                <span class="label">BAHÇE</span>
+                <div class="garden-row" id="garden-row"></div>
+              </div>
+            </div>
+
+            <!-- Yeni saksı -->
+            <div class="view" data-view="garden" hidden>
+              <div class="subhead"><button class="back" data-view-open="main"><i class="ico" data-icon="back"></i></button><span>Yeni saksı</span></div>
+              <p class="hint" id="garden-hint">Bir tür seç.</p>
+              <div class="cards" id="cards"></div>
+              <div class="confirm" id="confirm" hidden>
+                <button class="danger" id="confirm-yes"><span class="txt"><span class="value">Evet, yeni saksı</span><span class="caption">İlerleme sıfırlanır</span></span></button>
+                <button id="confirm-no"><span class="txt"><span class="value">Vazgeç</span></span></button>
+              </div>
+            </div>
+
+            <!-- Ayarlar -->
+            <div class="view" data-view="settings" hidden>
+              <div class="subhead"><button class="back" data-view-open="main"><i class="ico" data-icon="back"></i></button><span>Ayarlar</span></div>
+              <div class="buttons">
+                <button data-view-open="lists"><i class="ico" data-icon="list"></i><span class="txt"><span class="value">Listeler</span><span class="caption">Uygulamalar</span></span></button>
+                <button data-action="sound"><i class="ico" data-icon="sound"></i><span class="txt"><span class="value">Ses</span><span class="caption" data-field="sound">Açık</span></span></button>
+                <button data-action="scale"><i class="ico" data-icon="size"></i><span class="txt"><span class="value">Boyut</span><span class="caption" data-field="scale">Orta</span></span></button>
+                <button data-action="autostart" id="autostart"><i class="ico" data-icon="power-on"></i><span class="txt"><span class="value">Açılışta</span><span class="caption" data-field="autostart">Kapalı</span></span></button>
+                <button data-action="mac-permission" id="mac-perm" hidden><i class="ico" data-icon="phone"></i><span class="txt"><span class="value">Başlık izni</span><span class="caption">Ekran Kaydı</span></span></button>
+                <button data-action="open-settings"><i class="ico" data-icon="file"></i><span class="txt"><span class="value">Dosyayı aç</span><span class="caption">ayarlar.json</span></span></button>
+                <button data-action="open-folder"><i class="ico" data-icon="folder"></i><span class="txt"><span class="value">Klasörü aç</span><span class="caption">Veri klasörü</span></span></button>
+                <button class="danger wide" data-action="quit"><i class="ico" data-icon="power"></i><span class="txt"><span class="value">Çıkış</span></span></button>
+              </div>
+            </div>
+
+            <!-- Listeler -->
+            <div class="view" data-view="lists" hidden>
+              <div class="subhead"><button class="back" data-view-open="settings"><i class="ico" data-icon="back"></i></button><span>Listeler</span></div>
+              <span class="section">ÇALIŞMA UYGULAMALARI</span>
+              <div class="chips" id="work-chips"></div>
+              <button class="wide add" data-action="add-work-app" id="add-front"><i class="ico" data-icon="plus"></i><span class="txt"><span class="value" id="add-front-text">Öndeki uygulamayı ekle</span></span></button>
+              <span class="section">DİKKAT DAĞITICILAR</span>
+              <div class="chips" id="distract-chips"></div>
+              <form class="addrow" id="distract-form">
+                <input id="distract-input" maxlength="40" placeholder="ör. reddit" spellcheck="false" autocomplete="off">
+                <button type="submit" class="add"><i class="ico" data-icon="plus"></i><span class="txt"><span class="value">Ekle</span></span></button>
+              </form>
+              <p class="hint">Pencere başlığında bu kelimeler geçerse bitki solar.</p>
+            </div>
+
+            <!-- Geliştirici -->
+            <div class="view" data-view="dev" hidden>
+              <div class="subhead"><button class="back" data-view-open="main"><i class="ico" data-icon="back"></i></button><span>Geliştirici</span></div>
+              <div class="buttons">
+                <button data-action="dev-toggle"><i class="ico" data-icon="wrench"></i><span class="txt"><span class="value">Mod</span><span class="caption" data-field="dev-mode">Kapalı</span></span></button>
+                <button data-action="dev-wilt" data-dev><i class="ico" data-icon="broken"></i><span class="txt"><span class="value">Hemen solsun</span></span></button>
+                <button data-action="dev-heal" data-dev><i class="ico" data-icon="heart"></i><span class="txt"><span class="value">İyileştir</span></span></button>
+                <button data-action="dev-next" data-dev><i class="ico" data-icon="up"></i><span class="txt"><span class="value">Sonraki aşama</span></span></button>
+                <button class="wide" data-action="dev-reset" data-dev><i class="ico" data-icon="seed"></i><span class="txt"><span class="value">Tohuma dön</span></span></button>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+      <div class="tail" id="tail"><div class="tail-in"></div></div>
+    </div>
+  </div>
+  <script src="panel.js"></script>
+</body>
+</html>

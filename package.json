@@ -1,0 +1,73 @@
+{
+  "name": "masaustu-bitki",
+  "productName": "Masaüstü Bitki",
+  "version": "0.1.0",
+  "description": "Sen çalıştıkça büyüyen, dikkatin dağılınca solan pixel art masaüstü saksı bitkisi (Windows ve macOS)",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --gelistirici",
+    "test": "electron . --test",
+    "ikon": "electron scripts/ikon.js",
+    "sprite": "node assets/tur_ciz.js",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "build": {
+    "appId": "com.masaustubitki.app",
+    "productName": "Masaüstü Bitki",
+    "files": [
+      "src/**/*",
+      "assets/sprites/**/*",
+      "assets/fonts/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "LSUIElement": true
+      },
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "${productName}-${version}-mac.${ext}",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "dmg": {
+      "title": "${productName}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "electron",
+    "pixel-art",
+    "focus",
+    "productivity",
+    "desktop-pet",
+    "pomodoro"
+  ]
+}
